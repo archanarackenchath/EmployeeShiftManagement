@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "ShiftMgmt - Quick Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Anita\",\n  \"lastName\": \"Sharma\",\n  \"email\": \"anita@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/employees",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "employees"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Shift (valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 1,\n  \"start\": \"2025-10-01T09:00:00\",\n  \"end\": \"2025-10-01T17:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/shifts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "shifts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Shift (overlap - should fail)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 1,\n  \"start\": \"2025-10-01T16:00:00\",\n  \"end\": \"2025-10-01T19:00:00\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/shifts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "shifts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Total Hours",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/reports/total-hours/1?from=2025-10-01T00:00:00&to=2025-10-31T23:59:59",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "reports",
+            "total-hours",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "2025-10-01T00:00:00"
+            },
+            {
+              "key": "to",
+              "value": "2025-10-31T23:59:59"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
